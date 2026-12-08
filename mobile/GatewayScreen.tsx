@@ -1,10 +1,11 @@
 import { requireNativeModule } from 'expo';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, BackHandler, Button, Platform, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, BackHandler, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { allowsGatewayNavigation } from './gateway';
+import { Action, colors, panel } from './Interface';
 
-const connectionError = 'Не удалось открыть шлюз. Проверьте адрес, подключение к Tailscale и сертификат HTTPS.';
+const connectionError = 'Проверьте адрес шлюза, подключение к Tailscale и сертификат HTTPS.';
 const blockedError = 'Приложение открывает страницы только по адресу этого шлюза.';
 
 type Props = { origin: string; onChangeAddress: () => void };
@@ -86,14 +87,21 @@ export function GatewayScreen({ origin, onChangeAddress }: Props) {
   return (
     <View style={styles.fill}>
       <View style={styles.toolbar}>
-        <Button title="Назад" onPress={goBack} disabled={!canNavigateBack || !!error} />
-        <Button title="Изменить адрес" onPress={onChangeAddress} />
+        <Action toolbar label="Назад" onPress={goBack} disabled={!canNavigateBack || Boolean(error)} />
+        <Text style={styles.origin} numberOfLines={1} ellipsizeMode="middle">{origin}</Text>
+        <Action toolbar label="Изменить адрес" onPress={onChangeAddress} />
       </View>
       {error ? (
-        <View style={styles.status}>
-          <Text accessibilityRole="alert" style={styles.text}>{error}</Text>
-          <Button title="Повторить" onPress={retry} />
-        </View>
+        <ScrollView contentContainerStyle={panel.scroll} style={styles.overlay}>
+          <View style={[panel.surface, styles.errorPanel]}>
+            <View style={styles.errorMark} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+              <Text style={styles.errorMarkText}>!</Text>
+            </View>
+            <Text accessibilityRole="header" style={[panel.heading, styles.center]}>Шлюз недоступен</Text>
+            <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={[panel.text, styles.center]}>{error}</Text>
+            <Action label="Повторить" onPress={retry} />
+          </View>
+        </ScrollView>
       ) : (
         <>
           {notice !== '' && <Text accessibilityRole="alert" style={styles.notice}>{notice}</Text>}
@@ -151,8 +159,8 @@ export function GatewayScreen({ origin, onChangeAddress }: Props) {
             )}
             {loading && (
               <View style={[StyleSheet.absoluteFill, styles.status, styles.overlay]} accessibilityLiveRegion="polite">
-                <ActivityIndicator />
-                <Text style={styles.text}>Подключение к шлюзу…</Text>
+                <ActivityIndicator color={colors.primary} />
+                <Text style={[panel.text, styles.center]}>Открываем шлюз…</Text>
               </View>
             )}
           </View>
@@ -164,9 +172,19 @@ export function GatewayScreen({ origin, onChangeAddress }: Props) {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  toolbar: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
-  status: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20, gap: 12 },
-  overlay: { backgroundColor: '#ffffff' },
-  text: { color: '#13171a', textAlign: 'center' },
-  notice: { padding: 8, color: '#a32020' },
+  toolbar: {
+    flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4,
+    borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.toolbarLine,
+  },
+  origin: { flex: 1, color: colors.toolbarMuted, fontSize: 13, textAlign: 'center' },
+  status: { alignItems: 'center', justifyContent: 'center', padding: 16, gap: 12 },
+  overlay: { backgroundColor: colors.canvas },
+  errorPanel: { gap: 12 },
+  errorMark: {
+    alignSelf: 'center', width: 40, height: 40, borderRadius: 20,
+    alignItems: 'center', justifyContent: 'center', backgroundColor: colors.errorSurface,
+  },
+  errorMarkText: { color: colors.error, fontSize: 21, fontWeight: '700' },
+  center: { textAlign: 'center' },
+  notice: { padding: 8, color: colors.error, backgroundColor: colors.errorSurface, fontSize: 14 },
 });
