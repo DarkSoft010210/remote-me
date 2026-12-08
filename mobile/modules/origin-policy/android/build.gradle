@@ -1,0 +1,15 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'app.remoteme.originpolicy'
+version = '0.1.0'
+
+android {
+  namespace 'app.remoteme.originpolicy'
+}
+
+dependencies {
+  implementation 'androidx.webkit:webkit:1.14.0'
+}
