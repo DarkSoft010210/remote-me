@@ -1,0 +1,40 @@
+{
+  "name": "remote-me-desktop",
+  "productName": "Remote Me",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Windows desktop client for a private Remote Me gateway",
+  "author": "Remote Me",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/origin.test.cjs",
+    "package:win": "electron-builder --win nsis --x64 --publish never"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.remoteme.desktop",
+    "files": [
+      "src/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "artifactName": "Remote-Me-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": false
+    }
+  }
+}
