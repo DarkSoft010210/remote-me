@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Remote Me</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="renderer.js"></script>
+</head>
+<body>
+  <header>
+    <strong>Remote Me</strong>
+    <span id="current-origin"></span>
+    <button id="edit" type="button" hidden>Изменить адрес</button>
+  </header>
+  <main>
+    <form id="setup" hidden>
+      <h1>Шлюз Remote Me</h1>
+      <label for="origin">HTTPS-адрес шлюза</label>
+      <input id="origin" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+        required maxlength="2048" placeholder="https://pc.example.net" aria-describedby="form-error">
+      <p id="form-error" class="error" role="alert"></p>
+      <div class="actions">
+        <button id="save" class="primary" type="submit">Сохранить и открыть</button>
+        <button id="cancel" type="button" hidden>Отмена</button>
+      </div>
+    </form>
+    <section id="loading" hidden>
+      <h1 role="status">Открываем шлюз…</h1>
+    </section>
+    <section id="failure" hidden>
+      <h1>Шлюз недоступен</h1>
+      <p id="failure-message" role="alert"></p>
+      <p>Проверьте адрес шлюза и подключение к Tailscale.</p>
+      <button id="retry" class="primary" type="button">Повторить попытку</button>
+    </section>
+  </main>
+</body>
+</html>
