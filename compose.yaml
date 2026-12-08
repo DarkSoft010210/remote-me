@@ -1,0 +1,26 @@
+name: remote-me
+services:
+  meshcentral:
+    image: remote-me-gateway:1.3.2
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    network_mode: host
+    init: true
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      REMOTE_ME_HOST: ${REMOTE_ME_HOST:?Set REMOTE_ME_HOST in .env}
+    volumes:
+      - data:/opt/meshcentral/meshcentral-data
+      - files:/opt/meshcentral/meshcentral-files
+      - web:/opt/meshcentral/meshcentral-web
+      - backups:/opt/meshcentral/meshcentral-backups
+volumes:
+  data:
+  files:
+  web:
+  backups:

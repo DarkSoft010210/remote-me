@@ -1,0 +1,8 @@
+**
+!gateway/
+!gateway/Dockerfile
+!gateway/manage.mjs
+!browser/
+!browser/**
+browser/**/node_modules
+browser/**/.git
