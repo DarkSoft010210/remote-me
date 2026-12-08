@@ -10,29 +10,34 @@
 </head>
 <body>
   <header>
-    <strong>Remote Me</strong>
+    <div class="brand"><span class="monitor" aria-hidden="true"></span><strong>Remote Me</strong></div>
     <span id="current-origin"></span>
     <button id="edit" type="button" hidden>Изменить адрес</button>
   </header>
   <main>
-    <form id="setup" hidden>
-      <h1>Шлюз Remote Me</h1>
+    <form id="setup" class="panel" novalidate hidden>
+      <h1 id="setup-title">Подключение к шлюзу</h1>
+      <p class="description">Подключитесь к сети Tailscale и укажите адрес шлюза, чтобы открыть удалённый рабочий стол.</p>
       <label for="origin">HTTPS-адрес шлюза</label>
       <input id="origin" type="text" inputmode="url" autocomplete="off" spellcheck="false"
-        required maxlength="2048" placeholder="https://pc.example.net" aria-describedby="form-error">
+        required maxlength="2048" placeholder="https://pc.example.net" aria-describedby="origin-hint form-error">
+      <p id="origin-hint" class="hint">Используйте основной адрес шлюза без пути.</p>
       <p id="form-error" class="error" role="alert"></p>
       <div class="actions">
         <button id="save" class="primary" type="submit">Сохранить и открыть</button>
         <button id="cancel" type="button" hidden>Отмена</button>
       </div>
     </form>
-    <section id="loading" hidden>
+    <section id="loading" class="panel status" hidden>
+      <div class="status-symbol spinner" aria-hidden="true"></div>
       <h1 role="status">Открываем шлюз…</h1>
+      <p>Ожидаем ответа по сохранённому адресу.</p>
     </section>
-    <section id="failure" hidden>
+    <section id="failure" class="panel status" hidden>
+      <div class="status-symbol problem" aria-hidden="true">!</div>
       <h1>Шлюз недоступен</h1>
-      <p id="failure-message" role="alert"></p>
       <p>Проверьте адрес шлюза и подключение к Tailscale.</p>
+      <p id="failure-message" class="error" role="alert"></p>
       <button id="retry" class="primary" type="button">Повторить попытку</button>
     </section>
   </main>

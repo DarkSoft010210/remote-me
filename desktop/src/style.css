@@ -1,22 +1,52 @@
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 :root {
-  color-scheme: light dark;
-  font: 16px system-ui, sans-serif;
-  color: CanvasText;
-  background: Canvas;
+  color-scheme: light;
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+  color: #182239;
+  background: #f3f5f9;
+  --muted: #526179;
+  --line: #d7dfeb;
+  --blue: #264dcc;
+  --red: #a12b37;
 }
 
 body { margin: 0; }
 
 header {
+  /* Matches the WebContentsView top edge in main.cjs. */
   height: 52px;
-  padding: 0 16px;
+  padding: 0 clamp(16px, 3vw, 32px);
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: clamp(12px, 2.5vw, 24px);
   white-space: nowrap;
-  border-bottom: 1px solid GrayText;
+  color: #f6f8ff;
+  background: #151c2c;
+  border-bottom: 1px solid #29334a;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand strong { font-weight: 650; }
+.monitor {
+  position: relative;
+  display: inline-block;
+  width: 18px;
+  height: 13px;
+  margin-bottom: 3px;
+  border: 2px solid #aebeff;
+  border-radius: 3px;
+}
+.monitor::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 3px;
+  right: 3px;
+  height: 2px;
+  border-radius: 1px;
+  background: #aebeff;
 }
 
 #current-origin {
@@ -24,40 +54,71 @@ header {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+  color: #c3cee4;
+  font-size: 13px;
 }
 
 main {
-  max-width: 560px;
-  margin: 32px auto;
-  padding: 0 24px;
+  display: grid;
+  place-items: center;
+  min-height: calc(100dvh - 52px);
+  padding: clamp(16px, 4vw, 48px);
+}
+body.connected main { display: none; }
+
+.panel {
+  width: min(100%, 520px);
+  padding: clamp(24px, 5vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgb(21 28 44 / 6%);
 }
 
-h1 { margin: 0 0 20px; font-size: 24px; }
+h1 {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 32px);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+p { margin: 8px 0 0; color: var(--muted); }
+.description { margin-bottom: 24px; }
+label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 650; }
 
-label { display: block; margin-bottom: 8px; }
-
-input,
+input, button { font: inherit; border: 1px solid #8492a8; border-radius: 9px; }
+input { width: 100%; min-height: 46px; padding: 10px 12px; color: inherit; }
+input::placeholder { color: #647189; opacity: 1; }
+input[aria-invalid="true"] { border-color: var(--red); }
 button {
-  font: inherit;
-  padding: 7px 12px;
-  border: 1px solid GrayText;
-  border-radius: 4px;
+  min-height: 40px;
+  padding: 7px 14px;
+  color: inherit;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
 }
+button:hover { background: #eef2fb; }
+button:disabled { opacity: .7; cursor: wait; }
+:where(input, button):focus-visible { outline: 3px solid #3b61dc; outline-offset: 3px; }
 
-input { width: 100%; }
+header button { min-height: 36px; border-color: #697894; background: transparent; }
+header button:hover { background: #28334a; }
+header button:focus-visible { outline-color: #aebeff; }
+.primary { border-color: var(--blue); background: var(--blue); color: #fff; }
+.primary:hover { border-color: #1d3eae; background: #1d3eae; }
 
-button { cursor: pointer; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.hint, .error { font-size: 13px; }
+.error { color: var(--red); overflow-wrap: anywhere; }
+.error:empty { margin: 0; }
 
-button:disabled { cursor: wait; }
+.status { text-align: center; }
+.status button { margin-top: 20px; }
+.status-symbol { width: 40px; height: 40px; border-radius: 50%; margin: 0 auto 16px; }
+.problem { background: #fbecef; color: var(--red); font-size: 24px; line-height: 40px; font-weight: 700; }
+.spinner { border: 3px solid #dfe6fd; border-top-color: var(--blue); animation: spin 850ms linear infinite; }
 
-.primary {
-  background: #245cbe;
-  color: white;
-  border-color: #245cbe;
-}
-
-.actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
-.error { margin: 0; overflow-wrap: anywhere; }
-.error:not(:empty) { margin: 8px 0; }
-form .actions { margin-top: 16px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
