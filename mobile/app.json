@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Remote Me",
+    "slug": "remote-me",
+    "version": "0.1.0",
+    "orientation": "default",
+    "android": {
+      "package": "app.remoteme.mobile",
+      "allowBackup": false,
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "ios": {
+      "bundleIdentifier": "app.remoteme.mobile",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": false,
+          "NSAllowsArbitraryLoadsInWebContent": false
+        }
+      }
+    },
+    "plugins": [
+      ["expo-build-properties", { "android": { "usesCleartextTraffic": false } }]
+    ]
+  }
+}
