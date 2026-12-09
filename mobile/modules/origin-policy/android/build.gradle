@@ -8,6 +8,10 @@ version = '0.1.0'
 
 android {
   namespace 'app.remoteme.originpolicy'
+  defaultConfig {
+    versionCode 1
+    versionName project.version.toString()
+  }
 }
 
 dependencies {
